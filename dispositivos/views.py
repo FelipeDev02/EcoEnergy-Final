@@ -18,10 +18,8 @@ from datetime import timedelta
 from django.utils import timezone
 from dispositivos.forms import OrganizationRegisterForm
 from django.urls import reverse_lazy
-
-
-
-
+from django.views.generic import ListView
+from .models import AlertProduct
 
 
 
@@ -66,10 +64,12 @@ class AlertListView(ListView):
     model = AlertProduct
     template_name = 'dispositivos/alert_list.html'
     context_object_name = 'alerts'
+    paginate_by = 50
+    ordering = ['-created_at']  # si tu modelo tiene campo created_at
 
     def get_queryset(self):
         return AlertProduct.objects.select_related('id_alert', 'id_prod').all()
-
+    
 class DashboardView(TemplateView):
     template_name = 'dispositivos/dashboard.html'
 
@@ -79,6 +79,14 @@ class DashboardView(TemplateView):
         context['active_devices'] = Device.objects.filter(estado='ACTIVO').count()
         context['critical_alerts'] = AlertProduct.objects.filter(id_alert__severity='Alto').count()
         context['estimated_savings'] = Device.objects.filter(estado='INACTIVO').count() * 15  # ejemplo: 15 kWh por dispositivo apagado
+
+        # Alertas recientes de la última semana
+        last_week = timezone.now() - timedelta(days=7)
+        recent_alerts = AlertProduct.objects.select_related('id_alert', 'id_prod')\
+                                            .filter(created_at__gte=last_week)\
+                                            .order_by('-created_at')[:5]
+        context['recent_alerts'] = recent_alerts
+
         return context
 
 class MeasurementListView(ListView):

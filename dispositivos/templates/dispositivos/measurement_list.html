@@ -326,10 +326,18 @@
                 <tbody>
                     {% for m in measurements %}
                         <tr>
-                            <td>{{ m.timestamp|date:"Y-m-d H:i" }}</td>
-                            <td class="measurement-value">{{ m.value }}</td>
-                            <td>{{ m.unit }}</td>
-                            <td><a href="{% url 'device_detail' m.device.id %}">{{ m.device.name }}</a></td>
+                            <td>{{ m.created_at|date:"Y-m-d H:i" }}</td>
+                            <td class="measurement-value">
+                                {{ m.value|default:"N/A" }}
+                            </td>
+                            <td>
+                                {{ m.unit|default:"N/A" }}
+                            </td>
+                            <td>
+                                <a href="{% url 'device_detail' m.idProd.pk %}">
+                                    {{ m.idProd.name }}
+                                </a>
+                            </td>
                         </tr>
                     {% empty %}
                         <tr>

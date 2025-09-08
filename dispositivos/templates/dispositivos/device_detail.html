@@ -367,9 +367,9 @@
                     <tbody>
                         {% for m in measurements %}
                             <tr>
-                                <td>{{ m.timestamp|date:"Y-m-d H:i" }}</td>
-                                <td>{{ m.value }}</td>
-                                <td>{{ m.unit }}</td>
+                                <td>{{ m.created_at|date:"Y-m-d H:i" }}</td>
+                                <td>{{ m.value|default:"N/A" }}</td>
+                                <td>{{ m.unit|default:"N/A" }}</td>
                             </tr>
                         {% empty %}
                             <tr>
