@@ -175,7 +175,7 @@
             border-radius: 20px;
             font-size: 12px;
             font-weight: bold;
-            color: white;
+            color: #333;
             display: inline-block;
         }
         
@@ -356,22 +356,22 @@
                     </tr>
                 </thead>
                 <tbody>
-                    {% for alert in alerts %}
-                        <tr>
-                            <td class="alert-type">{{ alert.id_alert.alert_type }}</td>
-                            <td>
-                                <span class="severity-badge severity-{{ alert.id_alert.severity|lower }}">
-                                    {{ alert.id_alert.severity }}
-                                </span>
-                            </td>
-                            <td class="alert-description">{{ alert.id_alert.description }}</td>
-                            <td class="product-name">{{ alert.id_prod.name }}</td>
-                        </tr>
-                    {% empty %}
-                        <tr>
-                            <td colspan="4" class="no-alerts">No hay alertas registradas en el sistema.</td>
-                        </tr>
-                    {% endfor %}
+                {% for alert in alerts %}
+                <tr>
+                    <td class="alert-type">{{ alert.id_alert.alert_type }}</td>
+                    <td>
+                        <span class="severity-badge severity-{{ alert.id_alert.severity|lower }}">
+                            {{ alert.id_alert.severity }}
+                        </span>
+                    </td>
+                    <td class="alert-description">{{ alert.id_alert.description }}</td>
+                    <td class="product-name">{{ alert.id_prod.name }}</td>
+                </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="4" class="no-alerts">No hay alertas registradas en el sistema.</td>
+                    </tr>
+                {% endfor %}
                 </tbody>
             </table>
         </div>

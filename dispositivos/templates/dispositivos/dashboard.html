@@ -128,7 +128,7 @@
             border-radius: 20px;
             font-size: 12px;
             font-weight: bold;
-            color: white;
+            color: #333;
             display: flex;
             align-items: center;
             gap: 5px;
@@ -380,24 +380,19 @@
                     </tr>
                 </thead>
                 <tbody>
-                    {% for m in recent_measurements %}
-                        <tr>
-                            <td>{{ m.timestamp|date:"Y-m-d H:i" }}</td>
-                            <td class="device-name">{{ m.device.name }}</td>
-                            <td>{{ m.value }} {{ m.unit }}</td>
-                        </tr>
-                    {% empty %}
-                        <tr>
-                            <td>2025-08-25 10:02</td>
-                            <td class="device-name">Disp-001</td>
-                            <td>230.5</td>
-                        </tr>
-                        <tr>
-                            <td>2025-08-25 09:57</td>
-                            <td class="device-name">Disp-002</td>
-                            <td>218.2</td>
-                        </tr>
-                    {% endfor %}
+                    <tbody>
+                        {% for m in recent_measurements %}
+                            <tr>
+                                <td>{{ m.created_at|date:"Y-m-d H:i" }}</td>
+                                <td class="device-name">{{ m.idProd.name }}</td>
+                                <td>{{ m.name }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="3">No hay mediciones registradas</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
                 </tbody>
             </table>
             <a href="{% url 'measurement_list' %}" class="ver-mas">Ver todas</a>
@@ -407,19 +402,20 @@
         <div class="panel">
             <h2>Alertas Recientes</h2>
             <div class="recent-alerts">
-                <div class="alert-item">
-                    <div class="alert-info">
-                        <div class="alert-device">Disp-004</div>
-                        <div class="alert-description">Valor fuera de rango (min: 200, máx: 250)</div>
-                    </div>
-                    <span class="alert-status alert-active">Activa</span>
-                </div>
-                <div class="alert-item">
-                    <div class="alert-info">
-                        <div class="alert-device">Disp-002</div>
-                        <div class="alert-description">Dispositivo sostenido</div>
-                    </div>
-                    <span class="alert-status alert-resolved">Error</span>
+                <div class="recent-alerts">
+                    {% for alert in recent_alerts %}
+                        <div class="alert-item">
+                            <div class="alert-info">
+                                <div class="alert-device">{{ alert.id_prod.name }}</div>
+                                <div class="alert-description">{{ alert.id_alert.description }}</div>
+                            </div>
+                            <span class="alert-status alert-active">
+                                {% if alert.id_alert.severity == "Alto" %}Activa{% else %}Resuelta{% endif %}
+                            </span>
+                        </div>
+                    {% empty %}
+                        <div class="no-alerts">No hay alertas recientes esta semana.</div>
+                    {% endfor %}
                 </div>
             </div>
             <a href="{% url 'alert_list' %}" class="ver-mas">Ver todas</a>
